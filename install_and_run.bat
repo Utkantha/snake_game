@@ -5,7 +5,7 @@ echo ========================================
 echo.
 
 echo Checking for Python installation...
-python --version >nul 2>&1
+py --version >nul 2>&1
 if %errorlevel% neq 0 (
     echo.
     echo ========================================
@@ -36,11 +36,11 @@ if %errorlevel% neq 0 (
 )
 
 echo Python found!
-python --version
+py --version
 echo.
 
 echo Step 1: Installing Python dependencies...
-python -m pip install -r requirements.txt
+py -m pip install -r requirements.txt
 
 if %errorlevel% neq 0 (
     echo.
@@ -53,10 +53,10 @@ if %errorlevel% neq 0 (
     echo - pip needs to be upgraded
     echo.
     echo Trying to upgrade pip first...
-    python -m pip install --upgrade pip
+    py -m pip install --upgrade pip
     echo.
     echo Retrying installation...
-    python -m pip install -r requirements.txt
+    py -m pip install -r requirements.txt
     
     if %errorlevel% neq 0 (
         echo.
@@ -85,7 +85,7 @@ echo.
 echo ========================================
 echo.
 
-python app.py
+py app.py
 
 pause
 
