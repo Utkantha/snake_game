@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game - Classic Arcade</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🐍 Snake Game</h1>
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="label">Score:</span>
+                    <span id="current-score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">High Score:</span>
+                    <span id="high-score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-wrapper">
+            <canvas id="gameCanvas" width="600" height="600"></canvas>
+            <div id="game-overlay" class="overlay hidden">
+                <div class="overlay-content">
+                    <h2 id="overlay-title">Game Over!</h2>
+                    <p id="overlay-message">Your Score: <span id="final-score">0</span></p>
+                    <div class="button-group">
+                        <button id="restart-btn" class="btn btn-primary">Play Again</button>
+                        <button id="menu-btn" class="btn btn-secondary">Main Menu</button>
+                    </div>
+                </div>
+            </div>
+            <div id="start-overlay" class="overlay">
+                <div class="overlay-content">
+                    <h2>Welcome to Snake!</h2>
+                    <p>Use arrow keys or WASD to control the snake</p>
+                    <p>Eat the food to grow and increase your score</p>
+                    <button id="start-btn" class="btn btn-primary">Start Game</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-info">
+                <h3>Controls</h3>
+                <div class="control-buttons">
+                    <button class="control-btn" data-direction="up">↑</button>
+                    <div class="control-row">
+                        <button class="control-btn" data-direction="left">←</button>
+                        <button class="control-btn" data-direction="down">↓</button>
+                        <button class="control-btn" data-direction="right">→</button>
+                    </div>
+                </div>
+                <p class="keyboard-hint">Or use Arrow Keys / WASD</p>
+            </div>
+        </div>
+
+        <div class="leaderboard">
+            <h3>Top Scores</h3>
+            <div id="leaderboard-list" class="leaderboard-list">
+                <p class="loading">Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/game.js"></script>
+</body>
+</html>
+
